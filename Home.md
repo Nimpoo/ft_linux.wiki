@@ -1,1 +1,1 @@
-Welcome to the ft_linux wiki!
+# Welcome to the `ft_linux` wiki!
