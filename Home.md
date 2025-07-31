@@ -32,3 +32,5 @@ lfs_workdir/
 # Important
 
 All of the <u>work is done in the `ubuntu-proud.qcow2` disk image with `lfs.qcow2` as the secondary disk `hdb`</u>. This disk image (`ubuntu-proud.qcow2`) is considered as the <u>host system</u>, and I work in it to build the _Linux From Scratch_ system.
+
+And you will notice that I skip all all the steps specified on the _Linux From Scratch_ documentation and stay focused on the main important steps. For each chapter, I will give you the link to the official documentation of were I am in the process.
