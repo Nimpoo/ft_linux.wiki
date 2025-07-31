@@ -1,10 +1,16 @@
-# Welcome to the `ft_linux` wiki!
+# `ft_linux` - Creation of our own Linux From Scratch
 
 You can find here my full documentation and walkthroughs for the `ft_linux` project.
 
+# What you will find here
+
+- A complete walkthrough of the _Linux From Scratch_ project
+- The scripts I used to build my _Linux From Scratch_ system
+- The difficulties I encountered and how I solved them
+
 # Information to know
 
-### Here's my environment of development and my configuration:
+Here's my environment of development and my configuration:
 - My **host system architecture** is <code style="color : green"><u>x86_64</u></code> (under Linux Ubuntu 24.04 LTS)
 - I work on a <code style="color : green"><u>Virtual Machine</u></code> using <code style="color : green"><u>QEMU</u></code> (you may understand why later)
 - The distribution of my **Virtual Machine** is <code style="color : green"><u>Ubuntu 24.04 LTS</u></code>
@@ -23,4 +29,6 @@ lfs_workdir/
 3. `start_ubuntu.sh` : the script to start my _Ubuntu_ in Virtual Machine
 4. `ubuntu-proud.qcow2` : the disk image of my _Ubuntu_ system
 
-## And all of the <u>work is done in the `ubuntu-proud.qcow2` disk image with `lfs.qcow2` as the secondary disk `hdb`</u>. This disk image (`ubuntu-proud.qcow2`) is considered as the <u>host system</u>, and I work in it to build the _Linux From Scratch_ system.
+# Important
+
+All of the <u>work is done in the `ubuntu-proud.qcow2` disk image with `lfs.qcow2` as the secondary disk `hdb`</u>. This disk image (`ubuntu-proud.qcow2`) is considered as the <u>host system</u>, and I work in it to build the _Linux From Scratch_ system.
