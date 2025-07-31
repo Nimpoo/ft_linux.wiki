@@ -298,7 +298,14 @@ And set `umask` to `022` to ensure that the files created in the LFS environment
 umask 022
 ```
 
+(Personally, I set another environment variable called `LFS_TGT` that is not set for the `root` user, but it will be used later in the book.)
+```bash
+export LFS_TGT=$(uname -m)-lfs-linux-gnu
+```
+
 And write these commands in your `~/.bashrc` file to make them persistent, it's REALLY IMPORTANT.
+
+```bash
 
 And now, we can create the mount point directory:
 ```bash
@@ -334,3 +341,128 @@ From now, this is what you supposed to have:
 ![lsblk](assets/lsblk.png)
 
 If something is not like that, you need to check your steps and make sure everything is correct (retry from the beginning is more simple and quick).
+
+# 7 - Sources and final preparation
+
+Now we created the directory where all the sources will be downloaded, and create a limited directory layout for security and not destroy our VM.
+
+## 7.1 - Create the sources directory
+
+All our sources will be downloaded in the `$LFS/sources` directory, we download all the tarball here, extract them here, and compile them.
+```bash
+mkdir -pv $LFS/sources
+```
+
+Make this directory writable and sticky.
+```bash
+chmod -v a+wt $LFS/sources
+```
+
+Gerard Beekmans created a file where all the necessary sources will be downloaded, you can [found them here with more explications](https://www.linuxfromscratch.org/lfs/view/systemd/chapter03/introduction.html). And download a file who check the integrity of the sources by comparing the checksums of the downloaded files with the checksums provided in the file.
+```bash
+wget --input-file=wget-list-systemd --continue --directory-prefix=$LFS/sources
+wget --input-file=md5sums --continue --directory-prefix=$LFS/sources
+```
+
+And now, check the integrity of the downloaded sources:
+```bash
+pushd $LFS/sources
+	md5sum -c md5sums
+popd
+```
+
+If you downloaded all the sources with a `non-root` user, you need to change the ownership of the `$LFS/sources` directory to `root`:
+```bash
+chown root:root $LFS/sources/*
+```
+
+You can find the details of all the sources here: [Linux From Scratch - Version r12.3-86-systemd Chapter 3. Packages](https://www.linuxfromscratch.org/lfs/view/systemd/chapter03/packages.html). And all the needed patches here : [Linux From Scratch - Version r12.3-86-systemd Chapter 3. Patches](https://www.linuxfromscratch.org/lfs/view/systemd/chapter03/patches.html).
+
+## 7.2 - Creating a Limited Directory Layout in the LFS Filesystem
+
+Create the required directory layout by issuing the following commands as `root`:
+```bash
+mkdir -pv $LFS/{etc,var} $LFS/usr/{bin,lib,sbin}
+
+for i in bin lib sbin; do
+  ln -sv usr/$i $LFS/$i
+done
+
+case $(uname -m) in
+  x86_64) mkdir -pv $LFS/lib64 ;;
+esac
+```
+
+Later, some packets need to be **`cross-compiled`**, so we prepare the field for that part:
+```bash
+mkdir -pv $LFS/tools
+```
+
+## 7.3 - Creating the `lfs` user and group
+
+This step is very not necessary, if you want to rush into the pile, do all in `root` and skip this step at your own risk and destroy your VM.
+
+So we create a limited directory layout for the `lfs` user and group.
+```bash
+groupadd lfs
+useradd -s /bin/bash -g lfs -m -k /dev/null lfs
+passwd lfs
+```
+
+And grant `lfs` user full access to all the directories under $LFS by making `lfs` the owner: 
+```bash
+chown -v lfs $LFS/{usr{,/*},var,etc,tools}
+case $(uname -m) in
+  x86_64) chown -v lfs $LFS/lib64 ;;
+esac
+```
+
+Now log in as the `lfs` user:
+```bash
+su - lfs
+```
+
+Create a `.bash_profile` file in the home directory of the `lfs` user:
+```bash
+cat > ~/.bash_profile << "EOF"
+exec env -i HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' /bin/bash
+EOF
+```
+
+And set all the necessary environment variables for the `lfs` user (for informations about these variables, see the LFS book : [Linux From Scratch - Version r12.3-86-systemd Chapter 4. Final Preparations](https://www.linuxfromscratch.org/lfs/view/systemd/chapter04/settingenvironment.html)):
+```bash
+cat > ~/.bashrc << "EOF"
+set +h
+umask 022
+LFS=/mnt/lfs
+LC_ALL=POSIX
+LFS_TGT=$(uname -m)-lfs-linux-gnu
+PATH=/usr/bin
+if [ ! -L /bin ]; then PATH=/bin:$PATH; fi
+PATH=$LFS/tools/bin:$PATH
+CONFIG_SITE=$LFS/usr/share/config.site
+export LFS LC_ALL LFS_TGT PATH CONFIG_SITE
+EOF
+```
+
+If you want to compile with a fixed number of logical cores (for example, 16 cores, you can compile withe flag `-j[CORE_NBR]` like `make -j16`), you can set the `MAKEFLAGS` variable:
+```bash
+export MAKEFLAGS=-j16
+```
+
+Or with all your logical cores:
+```bash
+export MAKEFLAGS=$(nproc)
+```
+
+Write this in your `~/.bashrc` file to make it persistent, it's REALLY IMPORTANT. Then source the file to apply the changes:
+```bash
+cat >> ~/.bashrc << "EOF"
+export MAKEFLAGS=-j$(nproc) # Or export MAKEFLAGS=-j16
+EOF
+source ~/.bashrc
+```
+
+## 7.4 - SBU, the unit measure
+
+If you want to know about the unit of measurement to calculate the time of compilation of a package, you can read the [Linux From Scratch - Version r12.3-86-systemd Chapter 4. Final Preparations](https://www.linuxfromscratch.org/lfs/view/systemd/chapter04/aboutsbus.html).
