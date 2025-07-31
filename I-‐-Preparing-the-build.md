@@ -73,7 +73,7 @@ qemu-system-x86_64 \
 	-full-screen \
 	-daemonize \
 	-hda ubuntu-proud.qcow2 \
-	-cdrom ubuntu-24.04.2-desktop-amd64.iso \
+	-cdrom ubuntu-24.04.2-desktop-amd64.iso
 ```
 
 - `qemu-system-x86_64` : the command to launch a QEMU virtual machine
