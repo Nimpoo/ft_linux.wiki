@@ -305,8 +305,6 @@ export LFS_TGT=$(uname -m)-lfs-linux-gnu
 
 And write these commands in your `~/.bashrc` file to make them persistent, it's REALLY IMPORTANT.
 
-```bash
-
 And now, we can create the mount point directory:
 ```bash
 mkdir -pv $LFS
