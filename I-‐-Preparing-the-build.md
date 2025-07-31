@@ -1,6 +1,6 @@
 # Introduction
 
-[**Link to of where I am in the process - `II. Preparing for the Build`**](https://www.linuxfromscratch.org/lfs/view/systemd/chapter01/prepare.html)
+[**Link to of where I am in the process - `II. Preparing for the Build`**](https://www.linuxfromscratch.org/lfs/view/systemd/part2.html)
 
 We will procede step by step to setup the virtual disk image for LFS. In this section we will create the disk image `lfs.qcow2` which will be used as a secondary disk in our Ubuntu VM, partition it, and format it, etc...
 
