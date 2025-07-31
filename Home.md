@@ -15,6 +15,7 @@ Here's my environment of development and my configuration:
 - I work on a <code style="color : green"><u>Virtual Machine</u></code> using <code style="color : green"><u>QEMU</u></code> (you may understand why later)
 - The distribution of my **Virtual Machine** is <code style="color : green"><u>Ubuntu 24.04 LTS</u></code>
 - The **Virtual Machine** is configured with <code style="color : green"><u>16GB of RAM</u></code> and <code style="color : green"><u>16 CPU cores</u></code> (It's very excessive, I use the benefit of the powerful PC of my school. For the minimal requirements, go [see here](https://www.linuxfromscratch.org/lfs/view/systemd/prologue/architecture.html))
+- For **virtualisation**, I use <code style="color : green"><u>QEMU</u></code>
 - The version of _Linux From Scratch_ I follow : <code style="color : green"><u>[Linux From Scratch Version r12.3-86-systemd](https://www.linuxfromscratch.org/lfs/view/systemd/index.html)</u></code>
 - The **`tree`** of my working directory is as follows:
 ```zsh
