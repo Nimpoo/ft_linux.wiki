@@ -135,6 +135,8 @@ To partition the disk image `lfs.qcow2`, we will use the `cfdisk` command, which
 
 You need to select a **label type** for the disk.
 
+> For all step talking about `UEFI`, I refer to the part of the **Beyond Linux From Scratch (BLFS)** book, which is a continuation of the LFS book and provides more advanced topics and features. You can find it here : [**Beyond Linux® From Scratch (systemd Edition) - Version r12.3-1115 Chapter 5. File Systems and Disk Management**](https://www.linuxfromscratch.org/blfs/view/systemd/postlfs/grub-setup.html).
+
 ## 3.3 - What is a label type?
 
 A label type is a way to organize the partitions on a disk. There are two main types of labels:
