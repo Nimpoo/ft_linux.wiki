@@ -305,9 +305,11 @@ Compilation time again ! 2 options again:
 
 For each package, the explanation of how the binary `configure` is run is given in the LFS book.
 
-## 3.7 - Cleaning Up
+# 4 - Cleaning Up, Backup and Restoration
 
-After successfully building all the additional temporary tools, you can clean up the sources directory (ensure all the packages are installed correctly).
+After successfully building all the additional temporary tools, you can clean up the sources directory (ensure all the packages are installed correctly), create a backup of your current LFS system state, and restore it later if needed. The backup is optional but very useful if you encounter issues later in the process.
+
+## 4.1 - Cleaning Up
 
 Remove the currently installed documentation files :
 
@@ -327,7 +329,7 @@ And remove all the `/tools` directory, as it is no longer needed, you free about
 rm -rf /tools
 ```
 
-## 3.8 - Backup and Restoration of your current LFS system state
+## 4.2 - Backup
 
 "_At this point the essential programs and libraries have been created and your current LFS system is in a good state. Your system can now be backed up for later reuse. In case of fatal failures in the subsequent chapters, it often turns out that removing everything and starting over (more carefully) is the best way to recover. Unfortunately, all the temporary files will be removed, too. To avoid spending extra time to redo something which has been done successfully, creating a backup of the current LFS system may prove useful._" Gerard Beekmans, LFS book.
 
@@ -370,7 +372,7 @@ tar -cJpf $HOME/lfs-temp-tools-r12.3-95-systemd.tar.xz .
 
 You can count 10 minutes for the tarball creation.
 
-**And for the restoration...**
+## 4.3 - Restoration
 
 $\color{Red}\Huge{\textbf{YOU NEED TO RESTORE THE BACKUP AS `ROOT`}}$
 $\color{Red}\Huge{\textbf{DOUBLE CHECK THE ENVIRONMENT VARIABLES AND `umask`}}$
@@ -396,7 +398,7 @@ rm -rf ./*
 tar -xpf $HOME/lfs-temp-tools-r12.3-95-systemd.tar.xz
 ```
 
-And your LFS system state is restored.
+And your LFS system state is restored. Don't hesitate to create other backup during the next chapters, it will very long to install all the needed packages.
 
 ---
 
