@@ -374,9 +374,11 @@ You can count 10 minutes for the tarball creation.
 
 ## 4.3 - Restoration
 
-$\color{Red}\Huge{\textbf{YOU NEED TO RESTORE THE BACKUP AS `ROOT`}}$
-$\color{Red}\Huge{\textbf{DOUBLE CHECK THE ENVIRONMENT VARIABLES AND `umask`}}$
-$\color{Red}\Huge{\textbf{THE `rm -rf ./*` COMMAND SO BE CAREFUL}}$
+<span style="color:red; font-size:2.5em; font-weight:bold;">
+  YOU NEED TO RESTORE THE BACKUP AS <code>ROOT</code><br>
+  DOUBLE CHECK THE ENVIRONMENT VARIABLES AND <code>umask</code><br>
+  THE <code>rm -rf ./*</code> COMMAND SO BE CAREFUL
+</span>
 
 ```bash
 echo $LFS
