@@ -51,10 +51,8 @@ Be sure to build all the packages in the chroot environment.
 
 Let's go on, I have a script here too, but I dicourage you from using it, you need to confirm after each package that it was built and installed correctly, and you need to check the logs. It's REALLY long, and not really automated:
 
-- **Option 1**: my script : [**`basic_system_soft.sh`**](https://raw.githubusercontent.com/Nimpoo/ft_linux/refs/heads/main/scripts/packages_compilation/basic_system_soft.sh)
-```bash
-curl -sL https://raw.githubusercontent.com/Nimpoo/ft_linux/refs/heads/main/scripts/packages_compilation/basic_system_soft.sh | bash
-```
+- **Option 1**: my script : [**`basic_system_soft.sh`**](https://raw.githubusercontent.com/Nimpoo/ft_linux/refs/heads/main/scripts/packages_compilation/basic_system_soft.sh). But you can't run it with a `curl` call in the `chroot` environment.
+
 - **Option 2**: Begin here, with the package `man-pages` : [Linux From Scratch - Version r12.3-95-systemd Chapter 8. Installing Basic System Software](https://www.linuxfromscratch.org/lfs/view/systemd/chapter08/man-pages.html).
 
 And here we go, take care of all of your commands, check logs and run all the tests.
