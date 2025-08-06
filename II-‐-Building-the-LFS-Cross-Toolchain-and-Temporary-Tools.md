@@ -134,6 +134,8 @@ fi
 
 By creating partitions, mount points, filesystems, and mounting them, we can create a new system that is completely isolated from the host system: it's called the **`chroot jail`**. It's ensure we install the packages in the right place with the right filesystem of our LFS and permissions ownerships, **this is why we need to enter the `chroot` environment**.
 
+![`chroot` jail](assets/chroot_jail.png)
+
 Now, it's time to enter the `chroot` environment, in our **`chroot jail`**. Run the following command as `root`:
 
 ```bash
