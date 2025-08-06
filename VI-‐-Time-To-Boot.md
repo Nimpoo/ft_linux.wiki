@@ -37,7 +37,14 @@ umount -v $LFS
 EDK II is the UEFI Development Kit, it provides a set of tools and libraries for developing UEFI applications and drivers. It is used to build UEFI applications, including bootloaders like GRUB2. Without EDK II, GRUB2 cannot be built for UEFI systems.
 
 So you have 2 options:
-- **Option 1**: Check **if** you already have EDK II installed, and on the `QEMU` script, for the flag `-drive` you can set directly set the path to the `OVMF` files, like this:
+- **Option 1**: Check **if** you already have EDK II installed. To know that, check these paths:
+
+```bash
+ls /usr/share/OVMF/OVMF_CODE.fd
+ls /usr/share/OVMF/OVMF_VARS.fd
+```
+
+And on the `QEMU` script, for the flag `-drive` you can set directly set the path to the `OVMF` files, like this:
 ```bash
 -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE.fd
 ```
