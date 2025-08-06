@@ -333,8 +333,8 @@ if loadfont /boot/grub/fonts/unicode.pf2; then
   terminal_output gfxterm
 fi
 
-menuentry "GNU/Linux, Linux 6.13.2-nimpo" {
-  linux   /boot/vmlinuz-6.13.2-nimpo root=/dev/sda2 ro
+menuentry "GNU/Linux, Linux 6.15.6-nimpo" {
+  linux   /boot/vmlinuz-6.15.6-nimpo root=/dev/sda2 ro
 }
 
 menuentry "Firmware Setup" {
