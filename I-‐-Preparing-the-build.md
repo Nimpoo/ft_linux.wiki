@@ -129,6 +129,12 @@ For exemple, we will create a partition for the **root filesystem** (`/`) for **
 
 To partition the disk image `lfs.qcow2`, we will use the `cfdisk` command, which is a powerful tool for managing disk partitions ([man `cfdisk(8)`](https://man.archlinux.org/man/cfdisk.8)). It provides a user-friendly interface to create, delete, and modify partitions on a disk.
 
+You can run `cfdisk` with the following command:
+
+```bash
+sudo cfdisk /dev/sdb
+```
+
 `cfdisk` detects if the disk to be partitioned is empty or not. If it is empty, it displays this :
 
 ![bios](assets/bios.png)
