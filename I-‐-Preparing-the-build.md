@@ -229,7 +229,7 @@ sudo mkfs -v -t ext4 /dev/sdb3
 
 - **Swap Partition** : we will format it with the `swap` file system.
 ```bash
-sudo mkswap /dev/sdb3
+sudo mkswap /dev/sdb4
 ```
 
 Now, we have our partitions formatted with the appropriate file systems.
@@ -366,6 +366,7 @@ chmod -v a+wt $LFS/sources
 
 Gerard Beekmans created a file where all the necessary sources will be downloaded, you can [found them here with more explications](https://www.linuxfromscratch.org/lfs/view/systemd/chapter03/introduction.html). And download a file who check the integrity of the sources by comparing the checksums of the downloaded files with the checksums provided in the file.
 ```bash
+curl -O https://www.linuxfromscratch.org/lfs/view/systemd/wget-list-systemd
 wget --input-file=wget-list-systemd --continue --directory-prefix=$LFS/sources
 wget --input-file=md5sums --continue --directory-prefix=$LFS/sources
 ```
